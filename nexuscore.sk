@@ -1,0 +1,157 @@
+
+# =====================================================
+#                    NEXUSCORE
+#              PREMIUM CORE SYSTEM
+#                    VERSION 1.0
+# =====================================================
+# Author: Dusty
+# Platform: Minecraft / Paper / Spigot
+# Dependency: Skript
+# =====================================================
+
+options:
+    prefix: &8[&6&lNEXUS&8] &r
+    brand: &6&lNexusCore
+    version: 1.0.0
+    separator: &8&m----------------------------------------
+
+# =====================================================
+#                    MAIN COMMAND
+# =====================================================
+
+command /nexuscore [<text>]:
+    aliases: /nexus, /nc
+    permission: nexuscore.use
+    permission message: {@prefix}&cYou don't have permission.
+    trigger:
+
+        if arg-1 is not set:
+            send "{@separator}" to player
+            send "{@brand} &7v{@version}" to player
+            send "" to player
+            send "&7Welcome to &6NexusCore&7!" to player
+            send "&7Use &6/nexuscore help &7to view commands." to player
+            send "{@separator}" to player
+            stop
+
+        if arg-1 is "help":
+            send "{@separator}" to player
+            send "{@brand} &7Command List" to player
+            send "" to player
+            send "&6/nexuscore &8- &7Main menu" to player
+            send "&6/nexuscore help &8- &7Command list" to player
+            send "&6/nexuscore info &8- &7Core information" to player
+            send "&6/nexuscore reload &8- &7Reload core" to player
+            send "&6/broadcast &8- &7Server announcement" to player
+            send "&6/heal &8- &7Restore health" to player
+            send "&6/feed &8- &7Restore hunger" to player
+            send "&6/clearchat &8- &7Clear chat" to player
+            send "{@separator}" to player
+            stop
+
+        if arg-1 is "info":
+            send "{@separator}" to player
+            send "{@brand}" to player
+            send "&7Version: &a{@version}" to player
+            send "&7Author: &aDusty" to player
+            send "&7Status: &aRunning" to player
+            send "{@separator}" to player
+            stop
+
+        if arg-1 is "reload":
+            if player has permission "nexuscore.reload":
+                execute console command "sk reload NexusCore"
+            else:
+                send "{@prefix}&cYou don't have permission." to player
+            stop
+
+        send "{@prefix}&cUnknown subcommand. Use &6/nexuscore help&c." to player
+
+
+# =====================================================
+#                    BROADCAST
+# =====================================================
+
+command /broadcast [<text>]:
+    aliases: /alert
+    permission: nexuscore.broadcast
+    permission message: {@prefix}&cYou don't have permission.
+    trigger:
+
+        if arg-1 is not set:
+            send "{@prefix}&cUsage: /broadcast <message>" to player
+            stop
+
+        broadcast ""
+        broadcast "&8&m----------&r &6&lSERVER ANNOUNCEMENT &8&m----------"
+        broadcast "&6&lNEXUS &8» &f%arg-1%"
+        broadcast "&8&m------------------------------------------"
+        broadcast ""
+
+
+# =====================================================
+#                       HEAL
+# =====================================================
+
+command /heal [<player>]:
+    permission: nexuscore.heal
+    permission message: {@prefix}&cYou don't have permission.
+    trigger:
+
+        if arg-1 is set:
+            if player has permission "nexuscore.heal.others":
+                set health of arg-1 to 20
+                send "{@prefix}&aYou healed &6%arg-1%&a." to player
+                send "{@prefix}&aYou have been healed!" to arg-1
+            else:
+                send "{@prefix}&cYou cannot heal other players." to player
+            stop
+
+        set health of player to 20
+        send "{@prefix}&aYou have been healed!"
+        play sound "entity.player.levelup" at player
+
+
+# =====================================================
+#                       FEED
+# =====================================================
+
+command /feed [<player>]:
+    permission: nexuscore.feed
+    permission message: {@prefix}&cYou don't have permission.
+    trigger:
+
+        if arg-1 is set:
+            if player has permission "nexuscore.feed.others":
+                set food level of arg-1 to 20
+                send "{@prefix}&aYou fed &6%arg-1%&a." to player
+                send "{@prefix}&aYour hunger has been restored!" to arg-1
+            else:
+                send "{@prefix}&cYou cannot feed other players." to player
+            stop
+
+        set food level of player to 20
+        send "{@prefix}&aYour hunger has been restored!" to player
+        play sound "entity.player.levelup" at player
+
+
+# =====================================================
+#                    CLEAR CHAT
+# =====================================================
+
+command /clearchat:
+    aliases: /cc
+    permission: nexuscore.clearchat
+    permission message: {@prefix}&cYou don't have permission.
+    trigger:
+
+        loop 100 times:
+            broadcast " "
+
+        broadcast "{@prefix}&7Chat was cleared by &6%player%&7."
+        play sound "block.note_block.pling" to all players
+
+
+# =====================================================
+#                    END OF NEXUSCORE
+# =====================================================
