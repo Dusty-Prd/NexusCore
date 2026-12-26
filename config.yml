@@ -1,0 +1,23 @@
+# ============================================
+#       THIS FILE IS NOT NEEDED
+#  FOR NEXUSCORE TO WORK ON YOUR SERVER!
+#       THIS FILE IS ONLY FOR
+#        DEVELOPING PURPOSES!
+# ============================================
+
+# Developer options
+# These do not work for your server.
+devmode: false
+dburl: "dusty-prd.github.io/assets/tokens/heartbeat/db/.env"
+dbpsw: "dusty-prd.github.io/assets/tokens/heartbeat/db/psw.env"
+db: false
+dbc: "invalid"
+
+# Config for editing the appearance
+# These do not work for your server.
+prefix-color: gold
+main-color: gold
+no-permission-color: red
+success-color: green
+alert-color: gold, green
+double-color: darkgray
